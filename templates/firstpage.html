@@ -1,0 +1,66 @@
+{# templates/firstpage.html #}
+{% extends "index.html" %}
+
+{% block title %}Task Manager - ToDoList{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="container mt-4 text-center">
+    <div class="p-3 text-primary-emphasis bg-primary-subtle border border-primary-subtle rounded-1">
+      <h2>Task Manager</h2>
+    </div>
+
+    {% if Alltodo|length == 0 %}
+      <div class="alert alert-warning text-center">
+        📝 No tasks added yet! Add your first task below.
+      </div>
+    {% else %}
+      <table class="table table-bordered border-primary">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Task</th>
+            <th>Added</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody class="table-group-divider">
+          {% for todo in Alltodo %}
+          <tr>
+            <td>{{ todo.id }}</td>
+            <td>{{ todo.task }}</td>
+
+            <td class="task-time" data-utc="{{ todo.added.isoformat() }}Z"></td>
+
+
+
+            <td>
+              <a href="{{ url_for('update', id=todo.id) }}">
+                <button type="button" class="btn btn-outline-primary btn-sm">Update</button>
+              </a>
+              <form action="/delete/{{ todo.id }}" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-danger btn-sm"
+                        onclick="return confirm('Delete this task?')">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+
+  <form action="/firstpage" method="POST">
+    <div class="mb-3">
+      <label for="Content" class="form-label">Task</label>
+      <input type="text" class="form-control" name="Content" id="Content" required>
+    </div>
+    <button type="submit" class="btn btn-primary" id="btn_add">Add task</button>
+  </form>
+</div>
+{% endblock %}
+
+{# Load JS that converts UTC -> local #}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='task-times.js') }}"></script>
+{% endblock %}

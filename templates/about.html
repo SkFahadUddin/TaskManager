@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}About Me - ToDoList{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+  <div class="p-4 p-md-5 bg-primary-subtle border border-primary-subtle rounded-4"
+       style="max-width: 700px; width: 100%;">
+    
+    <h2 class="mb-3 text-primary-emphasis text-center">About Me</h2>
+    <p class="mb-3">
+      Hi, I’m a computer science student who enjoys building small web apps like this ToDoList,
+      experimenting with Python and Flask, and gaming.
+    </p>
+    <p class="mb-3">
+      When I’m not coding, you’ll usually find me exploring new tech, playing games, or tweaking
+      little interface details to make things feel smoother and more enjoyable to use.
+    </p>
+    <p class="mb-4">
+      This Task Manager is a personal project to practice full‑stack development, from database
+      models and routing to responsive design and user experience.
+    </p>
+
+    <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+      <a href="{{ url_for('firstpage') }}" class="btn btn-primary">
+        Go to Task Manager
+      </a>
+      <a href="{{ url_for('homepage') }}" class="btn btn-outline-primary">
+        Back to Home
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

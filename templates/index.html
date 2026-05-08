@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Home - ToDoList{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+
+  <!-- Wrapper that will expand -->
+  <div id="home-expand-card" class="home-expand-card">
+
+    <!-- Small clickable dot -->
+    <button id="home-expand-trigger" class="home-dot" aria-label="Open welcome">
+      <!-- you can put a small icon or leave it empty -->
+    </button>
+
+    <!-- Content that appears after expansion -->
+    <div class="home-content">
+      <!-- Greeting -->
+      <div id="home-step-greeting" class="fade-step">
+        <h1 class="mb-3">Welcome to ToDoList</h1>
+        <p class="mb-0">Glad to see you back. Let’s make progress on your tasks today.</p>
+      </div>
+
+      <!-- Quote -->
+      <div id="home-step-quote" class="fade-step mt-3">
+        <figure class="mb-0">
+          <blockquote class="blockquote">
+            <p>“Success is the sum of small efforts, repeated day in and day out.”</p>
+          </blockquote>
+          <figcaption class="blockquote-footer">
+            Robert Collier
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Button -->
+      <div id="home-step-button" class="fade-step mt-4">
+        <a href="{{ url_for('firstpage') }}" class="btn btn-primary btn-lg">
+          Click here to add your task
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='home-steps-dot.js') }}"></script>
+{% endblock %}

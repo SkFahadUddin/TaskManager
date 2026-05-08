@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Update{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Update Your Todo</h2>
+
+    <form action="" method="POST">
+        <div class="mb-3">
+            <label for="task" class="form-label">Task</label>
+            <input type="text"
+                   id="task"
+                   name="task"
+                   class="form-control"
+                   value="{{ todo.task }}">
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a href="{{ url_for('firstpage') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}

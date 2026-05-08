@@ -1,0 +1,137 @@
+/* ===========================
+   Dark mode base overrides
+   =========================== */
+
+html[data-bs-theme="dark"] {
+  --bs-body-bg: #121212 !important;
+  --bs-body-color: #dee2e6 !important;
+}
+
+html[data-bs-theme="dark"] body {
+  background-color: var(--bs-body-bg) !important;
+  color: var(--bs-body-color) !important;
+}
+
+html[data-bs-theme="dark"] .navbar.bg-dark {
+  background-color: #1a1a1a !important;
+}
+
+[data-bs-theme="dark"] .bg-primary-subtle {
+  background-color: #2a4d8e !important;
+}
+
+[data-bs-theme="dark"] .text-primary-emphasis {
+  color: #93c5fd !important;
+}
+
+[data-bs-theme="dark"] .border-primary-subtle {
+  border-color: #3b82f6 !important;
+}
+
+/* Light background so dot stands out */
+body {
+  background-color: #ffffff;
+}
+
+/* ===========================
+   Home page dot + expanding card
+   =========================== */
+
+/* Outer wrapper that starts as a small circle */
+.home-expand-card {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 999px;
+  background: #f8f9fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.4s ease;
+  outline: 2px solid red;
+  overflow: hidden;
+  z-index: 1000;            /* ensure on top */
+}
+
+/* Expanded state: looks like a card */
+.home-expand-card.expanded {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 16px;
+  padding: 24px;
+  background-color: #ffffff;
+  outline: 3px solid lime;     /* DEBUG: see expanded */
+}
+
+/* The clickable dot */
+.home-dot {
+  background-color: #0d6efd !important;
+}
+
+/* Slight scale on hover */
+.home-dot:hover {
+  transform: scale(1.1);
+}
+
+/* Hide dot when expanded (optional) */
+.home-expand-card.expanded .home-dot {
+  display: none;
+}
+
+/* Content wrapper inside card */
+.home-content {
+  margin-top: 16px;
+}
+
+/* ===========================
+   Fade-in steps for greeting/quote/button
+   =========================== */
+
+.fade-step {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  visibility: hidden;
+}
+
+.fade-step.show {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.home-expand-card {
+  z-index: 9999;
+}
+.home-dot {
+  z-index: 10000;
+}
+
+/* Light mode: dark text on light card */
+html[data-bs-theme="light"] .home-expand-card.expanded {
+  background-color: #ffffff !important;
+  color: #212529 !important;            /* Bootstrap body text color */
+}
+
+html[data-bs-theme="light"] .home-expand-card.expanded h1,
+html[data-bs-theme="light"] .home-expand-card.expanded p,
+html[data-bs-theme="light"] .home-expand-card.expanded blockquote,
+html[data-bs-theme="light"] .home-expand-card.expanded figcaption,
+html[data-bs-theme="light"] .home-expand-card.expanded a.btn {
+  color: #212529 !important;
+}
+
+/* Dark mode: light text on dark card */
+html[data-bs-theme="dark"] .home-expand-card.expanded {
+  background-color: #1f2933 !important;
+  color: #f9fafb !important;
+}
+
+html[data-bs-theme="dark"] .home-expand-card.expanded h1,
+html[data-bs-theme="dark"] .home-expand-card.expanded p,
+html[data-bs-theme="dark"] .home-expand-card.expanded blockquote,
+html[data-bs-theme="dark"] .home-expand-card.expanded figcaption,
+html[data-bs-theme="dark"] .home-expand-card.expanded a.btn {
+  color: #f9fafb !important;
+}
