@@ -1,4 +1,4 @@
-# Flask Todo Manager
+# Flask Task Manager
 
 A Flask-based Todo Manager with:
 - User authentication
